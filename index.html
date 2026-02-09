@@ -1,0 +1,427 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Michael Scott - Compensation Specialist</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .cv-container {
+            max-width: 850px;
+            margin: 0 auto;
+            background: white;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: white;
+            padding: 2.5rem;
+            text-align: center;
+        }
+
+        .name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.025em;
+        }
+
+            .title {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #94a3b8;
+            margin-bottom: 1.25rem;
+        }
+
+        .contact-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .main-content {
+            padding: 2rem 2.5rem;
+            display: grid;
+            grid-template-columns: 1fr 280px;
+            gap: 2rem;
+        }
+
+        .left-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .right-column {
+            display: flex;
+            flex-direction: column;
+            gap: 1.75rem;
+        }
+
+        .section {
+            position: relative;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1e293b;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 3px;
+            height: 1.25rem;
+            background: #3b82f6;
+            border-radius: 2px;
+        }
+
+        .summary-box {
+            background: #f8fafc;
+            border-left: 3px solid #3b82f6;
+            padding: 1rem 1.25rem;
+            border-radius: 0 8px 8px 0;
+            font-size: 0.95rem;
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        .experience-item {
+            margin-bottom: 1.25rem;
+            padding-left: 1rem;
+            border-left: 2px solid #f1f5f9;
+        }
+
+        .experience-item:hover {
+            border-left-color: #3b82f6;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 0.25rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .job-title {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 1rem;
+        }
+
+        .job-date {
+            font-size: 0.85rem;
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .company {
+            color: #475569;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .job-description {
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.6;
+        }
+
+        .job-description ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .job-description li {
+            position: relative;
+            padding-left: 1.1rem;
+            margin-bottom: 0.4rem;
+        }
+
+        .job-description li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #3b82f6;
+            font-size: 0.8rem;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 0.35rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid #dbeafe;
+        }
+
+        .skill-tag.highlight {
+            background: #1e293b;
+            color: white;
+            border-color: #1e293b;
+        }
+
+        .education-item {
+            margin-bottom: 1rem;
+        }
+
+        .degree {
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .school {
+            font-size: 0.85rem;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        .cert-item {
+            background: #f0fdf4;
+            border-left: 3px solid #22c55e;
+            padding: 0.75rem;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 0.75rem;
+            font-size: 0.85rem;
+        }
+
+        .cert-name {
+            font-weight: 600;
+            color: #166534;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .cert-org {
+            color: #15803d;
+            font-size: 0.8rem;
+        }
+
+        .project-box {
+            background: #fefce8;
+            border: 1px solid #fde047;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .project-title {
+            font-weight: 600;
+            color: #854d0e;
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-desc {
+            font-size: 0.85rem;
+            color: #a16207;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                padding: 2rem 1.5rem;
+            }
+
+            .name {
+                font-size: 2rem;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="cv-container">
+        <header class="header">
+            <h1 class="name">Michael Scott</h1>
+            <div class="title">Aspiring Compensation Specialist</div>
+            <div class="contact-bar">
+                <span class="contact-item">michael.scott@email.com</span>
+                <span class="contact-item">(570) 555-0199</span>
+                <span class="contact-item">Scranton, PA</span>
+                <span class="contact-item">linkedin.com/in/michaelscott</span>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="left-column">
+                <section class="section">
+                    <h2 class="section-title">Professional Summary</h2>
+                    <div class="summary-box">
+                        Detail-oriented professional with <strong>5+ years of experience</strong> in sales operations, team leadership, and performance-based incentive management. Proven track record of designing recognition programs, analyzing commission structures, and ensuring fair compensation practices for teams of 15+ employees. Seeking to leverage strong analytical skills, Excel proficiency, and deep understanding of motivational compensation strategies in an entry-level Compensation Specialist role.
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Relevant Experience</h2>
+
+                    <div class="experience-item">
+                        <div class="job-header">
+                            <div class="job-title">Regional Manager</div>
+                            <div class="job-date">Mar 2018 – Present</div>
+                        </div>
+                        <div class="company">Dunder Mifflin Paper Company, Scranton, PA</div>
+                        <div class="job-description">
+                            <ul>
+                                <li>Managed compensation and incentive programs for 15+ sales representatives, including commission calculations and bonus distributions</li>
+                                <li>Designed and implemented "Salesman of the Month" recognition program with structured monetary rewards, increasing team productivity by 18%</li>
+                                <li>Conducted annual salary reviews and market research to ensure competitive pay scales within the paper distribution industry</li>
+                                <li>Maintained confidential employee records and processed payroll adjustments with 100% accuracy</li>
+                                <li>Resolved 20+ compensation disputes through careful analysis of sales data and commission structures</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="experience-item">
+                        <div class="job-header">
+                            <div class="job-title">Sales Representative</div>
+                            <div class="job-date">Jun 2015 – Mar 2018</div>
+                        </div>
+                        <div class="company">Dunder Mifflin Paper Company, Scranton, PA</div>
+                        <div class="job-description">
+                            <ul>
+                                <li>Top-performing sales rep for 3 consecutive years, demonstrating deep understanding of performance-based pay incentives</li>
+                                <li>Tracked personal sales metrics and commission earnings using Excel spreadsheets and CRM databases</li>
+                                <li>Collaborated with HR on compensation surveys and provided feedback on sales incentive structures</li>
+                                <li>Mentored 5 new hires on understanding commission structures and compensation timelines</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Education</h2>
+                    <div class="education-item">
+                        <div class="degree">Bachelor of Science in Business Administration</div>
+                        <div class="school">Penn State University, State College, PA<br>Graduated: May 2015<br>Concentration: Human Resource Management</div>
+                    </div>
+                    <div class="education-item">
+                        <div class="degree">Relevant Coursework</div>
+                        <div class="school" style="font-size: 0.85rem; color: #64748b;">
+                            Compensation Management, Labor Relations, Business Statistics, Employment Law, Organizational Behavior, Payroll Administration
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Projects</h2>
+                    <div class="project-box">
+                        <div class="project-title">Sales Compensation Audit & Restructure</div>
+                        <div class="project-desc">
+                            Led comprehensive review of outdated commission structure affecting 20+ employees. Analyzed 3 years of sales data, identified inequities in territory assignments, and proposed revised pay bands. Resulted in 15% reduction in turnover and improved sales team satisfaction scores.
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="right-column">
+                <section class="section">
+                    <h2 class="section-title">Core Skills</h2>
+                    <div class="skills-grid">
+                        <span class="skill-tag highlight">Microsoft Excel</span>
+                        <span class="skill-tag highlight">Data Analysis</span>
+                        <span class="skill-tag highlight">Compensation Structures</span>
+                        <span class="skill-tag">HRIS Systems</span>
+                        <span class="skill-tag">Payroll Processing</span>
+                        <span class="skill-tag">Market Research</span>
+                        <span class="skill-tag">Job Classification</span>
+                        <span class="skill-tag">FLSA Compliance</span>
+                        <span class="skill-tag">Salesforce CRM</span>
+                        <span class="skill-tag">Pivot Tables</span>
+                        <span class="skill-tag">VLOOKUP</span>
+                        <span class="skill-tag">Confidentiality</span>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Certifications</h2>
+                    <div class="cert-item">
+                        <span class="cert-name">ADP Entry-Level Compensation & Benefits Certificate</span>
+                        <span class="cert-org">ADP / Coursera, 2024</span>
+                    </div>
+                    <div class="cert-item">
+                        <span class="cert-name">Excel for HR Professionals</span>
+                        <span class="cert-org">LinkedIn Learning, 2024</span>
+                    </div>
+                    <div class="cert-item">
+                        <span class="cert-name">SHRM-CP (In Progress)</span>
+                        <span class="cert-org">Expected June 2025</span>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Key Strengths</h2>
+                    <div style="font-size: 0.9rem; color: #475569; line-height: 1.8;">
+                        • <strong>Attention to Detail:</strong> Zero payroll errors in 3+ years<br><br>
+                        • <strong>Data-Driven:</strong> Love analyzing spreadsheets and finding patterns<br><br>
+                        • <strong>Communication:</strong> Skilled at explaining complex pay structures to employees<br><br>
+                        • <strong>Confidentiality:</strong> Trusted with sensitive salary information<br><br>
+                        • <strong>Fairness Advocate:</strong> Passionate about equitable compensation practices
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">Tools & Software</h2>
+                    <div style="font-size: 0.9rem; color: #475569; line-height: 1.6;">
+                        <strong>Advanced:</strong> Microsoft Excel, Google Sheets<br>
+                        <strong>Intermediate:</strong> Salesforce, ADP Workforce Now<br>
+                        <strong>Basic:</strong> Workday, Paylocity, Tableau
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
